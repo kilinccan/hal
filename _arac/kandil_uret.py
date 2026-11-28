@@ -177,6 +177,7 @@ def main():
     body = f"""<h1>Ayetli Regaip Kandili mesajları</h1>
 <p>Regaip Kandili: 10 Aralık 2026 Perşembe akşamı (Diyanet takvimi). Rahmet, bağışlanma, dua ve yakınlık üzerine ayetleri Arapçası ve Elmalılı mealiyle sevdiklerine gönder. Görseli indir ya da doğrudan WhatsApp'ta paylaş.</p>
 {"".join(kareler)}
+<p><a href="regaip/">Regaip Kandili: 15 resimli ayet ve dua (gönderi + WhatsApp durumu boyu)</a></p>
 <p><a class="indir" href="{STORE}">HÂL'i App Store'dan indir</a></p>
 <p class="muted">Hâline uygun ayet ve dualar, HÂL uygulamasında Arapçası, okunuşu, meali ve kaynağıyla bir arada.</p>
 <p class="kaynak">Arapça: Tanzil Uthmani (tanzil.net, CC BY 3.0, değiştirilmeden). Meal: Elmalılı Hamdi Yazır, Hak Dini Kur'an Dili, Eser Neşriyat 1979. Kandil tarihi: Diyanet takvimi. {DISCLAIMER}</p>"""

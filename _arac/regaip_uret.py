@@ -1,4 +1,4 @@
-"""Regaip Kandili paketi: /kandil-mesajlari/regaip/ sayfası, 18 ayet x 2 boy görsel, OG görseli, sitemap-regaip.xml.
+"""Regaip Kandili paketi: /kandil-mesajlari/regaip/ sayfası, 15 ayet x 2 boy görsel, OG görseli, sitemap-regaip.xml.
 
 Kullanım: python -X utf8 -I _arac/regaip_uret.py
 Yalnız verified öğeler ve Elmalılı meali (kısaltmasız). Chrome (görsel) ve ffmpeg (PNG→JPG) gerekir; Python bağımlılığı yok.
@@ -27,8 +27,8 @@ STORE = "https://apps.apple.com/tr/app/id6837715909"
 SAYFA_URL = BASE + "kandil-mesajlari/regaip/"
 CSS = (KOK / "_arac" / "stil.css").read_text(encoding="utf8")
 
-AYETLER = ["2:152", "2:201", "3:8", "4:110", "7:23", "7:151", "13:28", "14:40", "14:41",
-           "20:25", "40:60", "42:25", "42:28", "93:5", "94:5", "16:18", "2:115", "3:16"]
+AYETLER = ["2:152", "3:8", "4:110", "7:23", "7:151", "13:28", "14:40", "14:41",
+           "20:25", "42:25", "42:28", "93:5", "94:5", "16:18", "2:115"]
 SELAMLAR = ["Regaip Kandiliniz mübarek olsun", "Regaip Kandili'niz hayırlara vesile olsun",
             "Kandiliniz mübarek, duanız kabul olsun", "Regaip gecesi gönlünüze huzur getirsin",
             "Bu mübarek gece evinize rahmet getirsin", "Regaip Kandili'ni gönülden kutlarız"]
@@ -169,7 +169,7 @@ def main():
         )
     jobs.append((og_html(), out / "og.jpg"))
     title = "Regaip Kandili Mesajları (Resimli, Ayetli) 2026 | HÂL"
-    desc = "Regaip Kandili 2026 için 18 resimli ayet ve dua mesajı. Gönderi ve WhatsApp durumu boyunda indir ya da WhatsApp'ta gönder. Ücretsiz."
+    desc = "Regaip Kandili 2026 için 15 resimli ayet ve dua mesajı. Gönderi ve WhatsApp durumu boyunda indir ya da WhatsApp'ta gönder. Ücretsiz."
     body = f"""<h1>Regaip Kandili Mesajları (Resimli, Ayetli) 2026</h1>
 <p>Regaip, Recep ayının ilk Cuma gecesidir ve Üç Aylar'a girişin habercisi sayılır; kelime anlamı "çokça rağbet edilen"dir. 2026'da Regaip Kandili 10 Aralık Perşembe akşamına denk gelir (Diyanet takvimi). Müslümanlar bu geceyi dua ve zikirle geçirir, sevdiklerine kandil tebriği gönderir.</p>
 <p>Aşağıdaki görsellerde bağışlanma, rahmet, dua ve yakınlık üzerine ayetler Arapçası ve Elmalılı Hamdi Yazır mealiyle yer alıyor. Her görseli gönderi ya da WhatsApp durumu boyunda indirebilir, doğrudan WhatsApp'ta paylaşabilirsin.</p>
