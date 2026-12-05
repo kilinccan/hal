@@ -48,7 +48,7 @@ EK_CSS = """
 JS = r"""
 (function () {
   var D = JSON.parse(document.getElementById('veri').textContent);
-  var SEL = { regaip: ' Regaip Kandilin mübarek olsun', cuma: ' hayırlı cumalar' };
+  var SEL = { regaip: 'Regaip Kandilin mübarek olsun', cuma: 'Hayırlı cumalar' };
   var form = document.getElementById('form');
   var isim = document.getElementById('isim');
   var durum = document.getElementById('durum');
@@ -84,42 +84,51 @@ JS = r"""
     return { lines: lines, font: font, lh: lh, h: lines.length * lh, dir: dir };
   }
 
-  function ciz(c, story, selam, v) {
+  function ciz(c, story, ad, sel, v) {
     var w = 1080, h = story ? 1920 : 1350, ctx = c.getContext('2d');
     c.width = w; c.height = h;
     var g = ctx.createRadialGradient(w / 2, h * .4, 0, w / 2, h * .4, h * .75);
     g.addColorStop(0, '#FBF9F4'); g.addColorStop(.55, '#F8F6F0'); g.addColorStop(1, '#F2EFE6');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    var maxW = w - 200, altin = '#7A6226', koyu = '#1F1B16';
-    var padT = story ? 250 : 80, padB = story ? 280 : 70;
-    var top = blok(ctx, selam, '400 ' + (story ? 50 : 44) + 'px HalFraunces', story ? 66 : 58, w - 180, 'ltr');
-    var alt = story ? 34 : 30;
-    var bottomH = alt + 20;
-    var availTop = padT + top.h + 70, availBot = h - padB - bottomH - 60;
-    var arSizes = story ? [84, 72, 62, 54] : [66, 58, 52, 46];
-    var mlSizes = story ? [42, 38, 34, 30] : [36, 33, 30, 28];
+    var maxW = w - 160, altin = '#7A6226', koyu = '#1F1B16';
+    var padT = story ? 230 : 90, padB = story ? 250 : 80;
     var src = v.etiket + ' · Meal: Elmalılı Hamdi Yazır';
-    var ar, ml, sr, total, ok = false;
-    for (var i = 0; i < arSizes.length && !ok; i++) {
-      ar = blok(ctx, v.ar, arSizes[i] + 'px HalAmiri', arSizes[i] * 1.9, maxW, 'rtl');
-      ml = blok(ctx, v.meal, '400 ' + mlSizes[i] + 'px HalFraunces', mlSizes[i] * 1.5, maxW, 'ltr');
-      sr = blok(ctx, src, '400 ' + (story ? 30 : 27) + 'px HalFraunces', story ? 42 : 38, maxW, 'ltr');
-      total = ar.h + 44 + ml.h + 36 + sr.h;
-      ok = total <= availBot - availTop;
+    var adlar = story ? [110, 96, 84, 72] : [96, 84, 72, 64];
+    var seviye = story
+      ? [[64, 46, 0], [56, 42, 1], [52, 38, 2], [46, 34, 3]]
+      : [[60, 42, 0], [54, 38, 1], [48, 34, 2], [44, 31, 3]];
+    var ags = story ? 56 : 52;
+    var imza = story ? 44 : 40, alt = story ? 32 : 28;
+    var availTop = padT, availBot = h - padB - imza - alt - 30;
+    var B = null;
+    for (var i = 0; i < seviye.length; i++) {
+      var s = seviye[i], ap = adlar[s[2]];
+      var nm = blok(ctx, ad + ',', '600 ' + ap + 'px HalFraunces', ap * 1.2, maxW, 'ltr');
+      while (nm.lines.length > 2 && ap > 56) {
+        ap -= 8; nm = blok(ctx, ad + ',', '600 ' + ap + 'px HalFraunces', ap * 1.2, maxW, 'ltr');
+      }
+      var gr = blok(ctx, sel, '400 ' + ags + 'px HalFraunces', ags * 1.3, maxW, 'ltr');
+      var ar = blok(ctx, v.ar, s[0] + 'px HalAmiri', s[0] * 1.9, maxW, 'rtl');
+      var ml = blok(ctx, v.meal, '400 ' + s[1] + 'px HalFraunces', s[1] * 1.45, maxW, 'ltr');
+      var sr = blok(ctx, src, '400 30px HalFraunces', 42, maxW, 'ltr');
+      var gap1 = 14, gap2 = story ? 90 : 56, gap3 = 36, gap4 = 32;
+      var tot = nm.h + gap1 + gr.h + gap2 + ar.h + gap3 + ml.h + gap4 + sr.h;
+      B = { nm: nm, gr: gr, ar: ar, ml: ml, sr: sr, g: [gap1, gap2, gap3, gap4], tot: tot };
+      if (tot <= availBot - availTop) break;
     }
-    var y = availTop + (availBot - availTop - total) / 2;
+    var y = availTop + Math.max(0, (availBot - availTop - B.tot) / 2);
     function ciz1(b, renk) {
       ctx.font = b.font; ctx.direction = b.dir; ctx.fillStyle = renk;
-      b.lines.forEach(function (l, k) { ctx.fillText(l, w / 2, y + k * b.lh + b.lh * .72); });
+      b.lines.forEach(function (l, k) { ctx.fillText(l, w / 2, y + k * b.lh + b.lh * .74); });
       y += b.h;
     }
-    var y0 = padT; y = y0; ciz1(top, altin);
-    y = availTop + (availBot - availTop - total) / 2;
-    ciz1(ar, koyu); y += 44; ciz1(ml, koyu); y += 36; ciz1(sr, altin);
+    ciz1(B.nm, koyu); y += B.g[0]; ciz1(B.gr, altin); y += B.g[1];
+    ciz1(B.ar, koyu); y += B.g[2]; ciz1(B.ml, koyu); y += B.g[3]; ciz1(B.sr, altin);
     ctx.direction = 'ltr'; ctx.fillStyle = altin;
-    ctx.font = '400 ' + alt + 'px HalFraunces';
-    ctx.fillText('HÂL · Hâline uygun bir ayet, her gün', w / 2, h - padB);
+    var yb = h - padB - alt - 12;
+    ctx.font = '600 ' + imza + 'px HalFraunces'; ctx.fillText('HÂL', w / 2, yb);
+    ctx.font = '400 ' + alt + 'px HalFraunces'; ctx.fillText('Hâline uygun bir ayet, her gün', w / 2, yb + alt + 14);
   }
 
   function blobAl(c) {
@@ -132,16 +141,17 @@ JS = r"""
     var ad = duzelt(isim.value);
     if (!ad) { durum.textContent = 'Önce bir isim yaz.'; isim.focus(); return; }
     var t = tur(), v = D[t][idx[t] % D[t].length];
-    var selam = ad + (t === 'regaip' ? ',' + SEL.regaip : ',' + SEL.cuma);
+    var sel = SEL[t], selam = ad + ', ' + sel.charAt(0).toLocaleLowerCase('tr') + sel.slice(1);
     var no = ++gelen;
     durum.textContent = 'Kart hazırlanıyor…';
     try {
       await Promise.all([
         document.fonts.load('400 40px HalFraunces', 'ÂâÎîÛûİıŞşĞğÇçÖöÜü' + selam + v.meal),
+        document.fonts.load('600 40px HalFraunces', ad),
         document.fonts.load('40px HalAmiri', v.ar)
       ]);
       if (no !== gelen) return;
-      ciz(cD, true, selam, v); ciz(cG, false, selam, v);
+      ciz(cD, true, ad, sel, v); ciz(cG, false, ad, sel, v);
       cD.setAttribute('aria-label', 'WhatsApp durumu kartı: ' + selam + '. ' + v.etiket + ': ' + v.meal);
       cG.setAttribute('aria-label', 'Gönderi kartı: ' + selam + '. ' + v.etiket + ': ' + v.meal);
       var b = await Promise.all([blobAl(cD), blobAl(cG)]);
