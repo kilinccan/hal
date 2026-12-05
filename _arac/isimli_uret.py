@@ -158,7 +158,7 @@ JS = r"""
       if (no !== gelen) return;
       dosyalar = [new File([b[0]], 'hal-isimli-durum.png', { type: 'image/png' }),
                   new File([b[1]], 'hal-isimli-gonderi.png', { type: 'image/png' })];
-      bIndD.href = URL.createObjectURL(b[0]); bIndG.href = URL.createObjectURL(b[1]);
+      [bIndD, bIndG].forEach(function (a, i) { if (a.href.startsWith('blob:')) URL.revokeObjectURL(a.href); a.href = URL.createObjectURL(b[i]); });
       bWa.href = 'https://wa.me/?text=' + encodeURIComponent(selam + '. ' + v.etiket + '\n' + D.url);
       sonuc.hidden = false;
       bPaylas.hidden = !(navigator.canShare && navigator.canShare({ files: dosyalar }));
@@ -169,7 +169,7 @@ JS = r"""
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); uret(); });
-  form.elements.tur.forEach && form.elements.tur.forEach(function (r) {
+  form.elements.tur.forEach(function (r) {
     r.addEventListener('change', function () { if (!sonuc.hidden) uret(); });
   });
   document.getElementById('baska').addEventListener('click', function () {
@@ -223,7 +223,7 @@ def main():
 <main>
 <p class="marka"><a href="../">HÂL</a></p>
 <h1>İsme özel ayetli kart</h1>
-<p>Adını yaz, kartını seç; ayetli kartın saniyeler içinde hazır olsun. İsmin yalnız bu sayfada, tarayıcında kalır; hiçbir yere gönderilmez.</p>
+<p>Adını yaz, kartını seç; ayetli kartın saniyeler içinde hazır olsun. İsmin tarayıcında kalır; biz hiçbir yere göndermeyiz. Yalnız sen paylaşırsan kartla birlikte gider.</p>
 <form id="form" autocomplete="off">
 <fieldset><legend>Hangi kart?</legend>
 <label class="secenek"><input type="radio" name="tur" value="regaip" checked> Regaip Kandili</label>
