@@ -172,6 +172,7 @@ def main():
     desc = "Regaip Kandili 2026 için 15 resimli ayet ve dua mesajı. Gönderi ve WhatsApp durumu boyunda indir ya da WhatsApp'ta gönder. Ücretsiz."
     body = f"""<h1>Regaip Kandili Mesajları (Resimli, Ayetli) 2026</h1>
 <p>Regaip, Recep ayının ilk Cuma gecesidir ve Üç Aylar'a girişin habercisi sayılır; kelime anlamı "çokça rağbet edilen"dir. 2026'da Regaip Kandili 10 Aralık Perşembe akşamına denk gelir (Diyanet takvimi). Müslümanlar bu geceyi dua ve zikirle geçirir, sevdiklerine kandil tebriği gönderir.</p>
+<p><a href="../../isimli-kart/">Adına özel ayetli Regaip Kandili kartı hazırla</a></p>
 <p>Aşağıdaki görsellerde bağışlanma, rahmet, dua ve yakınlık üzerine ayetler Arapçası ve Elmalılı Hamdi Yazır mealiyle yer alıyor. Her görseli gönderi ya da WhatsApp durumu boyunda indirebilir, doğrudan WhatsApp'ta paylaşabilirsin.</p>
 {"".join(kareler)}
 <p><a class="indir" href="{STORE}">HÂL'i App Store'dan indir</a></p>
